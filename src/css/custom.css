@@ -12095,4 +12095,101 @@ body {
 }
 .buscador-personalizado .input-group-text i {
   color: #6c757d !important;
-}/*# sourceMappingURL=custom.css.map */
+}
+
+.hero-media-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+@media (min-width: 768px) {
+  .hero-media-frame {
+    width: calc(100% + 48px);
+    height: 260px;
+    margin-left: -24px;
+  }
+}
+
+.hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.background-music-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  color: #fff;
+  font-size: 1.15rem;
+  background-color: rgba(20, 25, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.background-music-toggle:hover {
+  background-color: rgba(20, 25, 32, 0.95);
+  transform: scale(1.05);
+}
+
+.background-music-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 6px rgba(13, 110, 253, 0.8);
+}
+
+.category-card {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+}
+
+.category-card-picture,
+.category-card-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.category-card-picture img {
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.category-card-cazadoras .category-card-picture img {
+  object-position: center top;
+}
+
+.category-card-title {
+  position: absolute;
+  right: 12px;
+  bottom: 18px;
+  left: 12px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 767.98px) {
+  .hero-media-frame {
+    height: 210px;
+    width: calc(100% + 24px);
+    margin-left: -12px;
+  }
+
+  .category-card {
+    height: 380px;
+  }
+}
+
+/*# sourceMappingURL=custom.css.map */

@@ -37,4 +37,65 @@ document.addEventListener("DOMContentLoaded", () => {
       form.classList.add("was-validated");
     }, false);
   }
+
+  // === 3. AUDIO DE FONDO E INTERACCIÓN ===
+  const backgroundMusic = document.getElementById("background-music");
+  const backgroundMusicToggle = document.getElementById("background-music-toggle");
+  const clickSound = document.getElementById("click-sound");
+
+  if (backgroundMusic && backgroundMusicToggle) {
+    backgroundMusic.volume = 0.12;
+    const musicIcon = backgroundMusicToggle.querySelector("i");
+
+    const updateMusicToggle = () => {
+      const isMuted = backgroundMusic.muted;
+      const label = isMuted ? "Activar música de fondo" : "Silenciar música de fondo";
+
+      backgroundMusicToggle.setAttribute("aria-pressed", String(!isMuted));
+      backgroundMusicToggle.setAttribute("aria-label", label);
+      backgroundMusicToggle.title = label;
+
+      if (musicIcon) {
+        musicIcon.classList.toggle("bi-volume-mute-fill", isMuted);
+        musicIcon.classList.toggle("bi-volume-up-fill", !isMuted);
+      }
+    };
+
+    updateMusicToggle();
+
+    backgroundMusicToggle.addEventListener("click", () => {
+      if (backgroundMusic.paused) {
+        backgroundMusic.muted = false;
+        const playback = backgroundMusic.play();
+
+        if (playback !== undefined) {
+          playback.then(updateMusicToggle).catch((error) => {
+            backgroundMusic.muted = true;
+            updateMusicToggle();
+            console.error("No se pudo reproducir la música de fondo.", error);
+          });
+        } else {
+          updateMusicToggle();
+        }
+
+        return;
+      }
+
+      backgroundMusic.muted = !backgroundMusic.muted;
+      updateMusicToggle();
+    });
+  }
+
+  if (clickSound) {
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("#background-music-toggle")) {
+        return;
+      }
+
+      clickSound.currentTime = 0;
+      clickSound.play().catch((error) => {
+        console.error("No se pudo reproducir el sonido de teclado.", error);
+      });
+    });
+  }
 });

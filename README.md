@@ -7,6 +7,7 @@ Este repositorio contiene la maquetación front-end del e-commerce **AmiSiSi**, 
 * **SCSS / CSS3:** Arquitectura modular, uso de variables y anidamiento para personalizar la UI.
 * **Bootstrap 5:** Framework base utilizado para el sistema de rejilla (Grid de 12 columnas) y componentes responsivos, con variables sobreescritas desde SCSS para aplicar la identidad corporativa.
 * **JavaScript:** Lógica de manipulación del DOM para alternar el Modo Oscuro.
+* **Multimedia:** Vídeo WebM con respaldo MP4 y controles nativos, imágenes WebP con fallback JPEG, música jazz OGG/MP3 con un botón compacto para activar/silenciar y efecto de teclado.
 
 ##  Estructura del Proyecto
 El repositorio sigue la estructura requerida:
@@ -17,6 +18,10 @@ El repositorio sigue la estructura requerida:
 * `/src/media/img/`: Assets gráficos e imágenes del proyecto.
 * `/src/media/audio/` y `/src/media/video/`: Recursos multimedia adicionales.
 * `/media-bruto/`: Archivos fuente originales antes de optimizarlos para producción.
+
+El vídeo promocional se reproduce en bucle, silenciado y con controles nativos. La música de fondo comienza silenciada y se controla desde un botón compacto en la esquina del vídeo: el primer toque activa el sonido y los siguientes lo silencian o lo reactivan. El volumen se limita al 12 %; si el navegador bloquea el autoplay silenciado, el primer toque inicia la música con sonido. El navegador selecciona WebM/OGG cuando los admite y conserva MP4/MP3 como alternativas. Las imágenes de categoría usan WebP con JPEG de respaldo. El vídeo usa `preload="metadata"` y la pista de fondo `preload="auto"`.
+
+El informe de testing y las capturas actuales de dos navegadores y dos perfiles de dispositivo están en [TESTING.md](./TESTING.md) y [TESTING.pdf](./TESTING.pdf). El informe registra también los avisos observados en las consolas y las comprobaciones que no se han forzado.
 
 ##  Instrucciones para Compilar Sass
 El proyecto está configurado para compilarse fácilmente. Si otro desarrollador necesita hacer cambios en los estilos, debe seguir estos pasos:
